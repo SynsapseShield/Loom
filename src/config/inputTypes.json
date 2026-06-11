@@ -1,0 +1,47 @@
+[
+  {
+    "id": "general",
+    "name": "General",
+    "priorities": ["intent clarity", "constraints", "output format", "success criteria"]
+  },
+  {
+    "id": "writing",
+    "name": "Writing",
+    "priorities": ["audience", "tone", "voice", "length", "format", "source claims"]
+  },
+  {
+    "id": "research",
+    "name": "Research",
+    "priorities": ["grounding", "citations", "source quality", "uncertainty", "evidence separation"]
+  },
+  {
+    "id": "coding",
+    "name": "Coding",
+    "priorities": ["files", "logs", "screenshots", "stack traces", "tests", "acceptance criteria"]
+  },
+  {
+    "id": "debugging",
+    "name": "Debugging",
+    "priorities": ["reproduction steps", "error messages", "environment", "logs", "expected vs actual behavior"]
+  },
+  {
+    "id": "business",
+    "name": "Business",
+    "priorities": ["market validation", "metrics", "target user", "distribution", "monetization assumptions"]
+  },
+  {
+    "id": "image-generation",
+    "name": "Image Generation",
+    "priorities": ["subject", "style", "composition", "aspect ratio", "constraints", "reference image notes"]
+  },
+  {
+    "id": "agent-workflow",
+    "name": "Agent Workflow",
+    "priorities": ["roles", "handoffs", "tools", "state", "verification", "stop conditions"]
+  },
+  {
+    "id": "security-red-team",
+    "name": "Security / Red Team",
+    "priorities": ["scope boundaries", "authorization", "safe sandbox framing", "abuse prevention", "threat model clarity"]
+  }
+]

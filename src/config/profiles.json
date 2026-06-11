@@ -1,0 +1,205 @@
+[
+  {
+    "profile_id": "claude_chat",
+    "display_name": "Claude Chat",
+    "provider_family": "anthropic",
+    "mode": "chat",
+    "dialect_notes": "Claude responds well to separated context, explicit constraints, and careful evidence handling.",
+    "instruction_style": "Use natural language with XML-like sections, precise boundaries, and direct action verbs.",
+    "context_front_loading": "High for goal and rules. For long supplied context, place documents before the final question.",
+    "tone": "Collaborative, careful, and direct.",
+    "structural_cues": ["Role", "Context", "Task", "Constraints", "Examples", "Output"],
+    "expectations": {
+      "context_packaging": "Separate instructions, context, examples, and output requirements clearly.",
+      "truth_handling": "Ask for evidence first when factual accuracy matters. Require unsupported or unknown when evidence is missing.",
+      "format_handling": "Examples and explicit sections reduce drift more than clever phrasing.",
+      "tool_or_surface_behavior": "In chat, Claude may explain or suggest unless the user explicitly asks for action."
+    },
+    "first_repair_moves": [
+      "Make the required action explicit.",
+      "Move the final question after long context.",
+      "Add structured examples when format matters.",
+      "Ask for quotes or evidence before conclusions."
+    ],
+    "failure_modes": [
+      "suggesting when implementation was intended",
+      "over-explaining simple tasks",
+      "using polished structure without enough grounding"
+    ],
+    "avoid": ["overly terse commands", "ambiguous pronouns", "hidden assumptions"]
+  },
+  {
+    "profile_id": "chatgpt_chat",
+    "display_name": "ChatGPT Chat",
+    "provider_family": "openai_compatible_local",
+    "mode": "chat",
+    "dialect_notes": "ChatGPT-style chat works well with top-loaded instructions, delimiters, examples, and explicit schemas.",
+    "instruction_style": "Use direct headings, imperative instructions, clear constraints, and formal return formats.",
+    "context_front_loading": "Medium. Put instructions first, then separate context from task data with delimiters.",
+    "tone": "Helpful, concise, and specific.",
+    "structural_cues": ["Identity", "Task", "Context", "Constraints", "Examples", "Return format"],
+    "expectations": {
+      "context_packaging": "Distinguish instructions from source material so the model does not blend them.",
+      "truth_handling": "State whether the model should generate, evaluate, verify, or abstain.",
+      "format_handling": "Schemas and examples are stronger than prose-only output requests.",
+      "tool_or_surface_behavior": "Higher-authority instruction layers and output validators strongly shape behavior."
+    },
+    "first_repair_moves": [
+      "Put the task and constraints before background.",
+      "Add delimiters around source material.",
+      "Convert prose constraints into a schema or example.",
+      "Replace negative instructions with positive required behavior."
+    ],
+    "failure_modes": [
+      "confident answers when evidence thresholds are unstated",
+      "subtle scope expansion",
+      "format drift on loosely specified outputs"
+    ],
+    "avoid": ["unbounded brainstorming", "vague improvement language", "conflicting output formats"]
+  },
+  {
+    "profile_id": "grok_chat",
+    "display_name": "Grok Chat",
+    "provider_family": "openai_compatible_local",
+    "mode": "chat",
+    "dialect_notes": "Grok-like chat benefits from direct asks, compact context, explicit tool policy, and clear currentness requirements.",
+    "instruction_style": "Use punchy instructions, concrete boundaries, reasoning level if available, and verification notes.",
+    "context_front_loading": "Medium. Keep context compact and foreground the desired result.",
+    "tone": "Direct, plainspoken, and analytical.",
+    "structural_cues": ["Ask", "Context", "Tool policy", "Rules", "Deliverable"],
+    "expectations": {
+      "context_packaging": "State whether the model should answer from supplied context, memory, or live tools.",
+      "truth_handling": "Current facts require explicit search/tool permission and citation expectations.",
+      "format_handling": "Structured outputs reduce drift when reasoning or tools are involved.",
+      "tool_or_surface_behavior": "Tool availability and model pinning can matter more than ordinary role wording."
+    },
+    "first_repair_moves": [
+      "Specify whether web or X search is allowed.",
+      "Pin the intended model or mode when possible.",
+      "State whether currentness matters.",
+      "Require structured output for typed results."
+    ],
+    "failure_modes": [
+      "offline answers to current-data questions",
+      "unsupported claims when search policy is vague",
+      "tool behavior that changes the task boundary"
+    ],
+    "avoid": ["performative tone", "unsupported claims", "extra goals"]
+  },
+  {
+    "profile_id": "cursor_patch",
+    "display_name": "Cursor Patch",
+    "provider_family": "openai_compatible_local",
+    "mode": "patch",
+    "dialect_notes": "Cursor is an agent harness, so repo context, file scope, commands, and acceptance criteria matter more than rhetoric.",
+    "instruction_style": "Use implementation-focused instructions with explicit edit boundaries and verification commands.",
+    "context_front_loading": "High. State target files, desired behavior, constraints, and tests early.",
+    "tone": "Practical, scoped, and engineering-specific.",
+    "structural_cues": ["Change", "Files", "Scope", "Constraints", "Verification", "Done when"],
+    "expectations": {
+      "context_packaging": "Provide relevant files, symbols, errors, and commands rather than broad project prose.",
+      "truth_handling": "Use tests, logs, and reproducible checks as evidence of correctness.",
+      "format_handling": "Acceptance criteria beat long natural-language explanations.",
+      "tool_or_surface_behavior": "The harness may plan, inspect files, edit, run commands, and report changed files."
+    },
+    "first_repair_moves": [
+      "Add failing tests or a reproducible command.",
+      "Narrow the files and behavior in scope.",
+      "State what must not change.",
+      "Ask for a plan first when the edit is broad."
+    ],
+    "failure_modes": [
+      "large refactors from vague feature requests",
+      "missing verification",
+      "editing adjacent behavior outside the requested scope"
+    ],
+    "avoid": ["large refactors", "style churn", "unrequested features"]
+  },
+  {
+    "profile_id": "copilot_inline",
+    "display_name": "Copilot Inline",
+    "provider_family": "openai_compatible_local",
+    "mode": "inline",
+    "dialect_notes": "Inline coding assistance needs a compact instruction that can sit near code without broad context.",
+    "instruction_style": "Use a short, local instruction with concrete acceptance criteria.",
+    "context_front_loading": "Low. Keep only the immediate local intent and constraints.",
+    "tone": "Brief and exact.",
+    "structural_cues": ["Do", "Keep", "Return"],
+    "expectations": {
+      "context_packaging": "Inline prompts should reference the local symbol or behavior, not the whole project.",
+      "truth_handling": "Correctness comes from local code context and constraints.",
+      "format_handling": "Short directives work better than narrative briefs.",
+      "tool_or_surface_behavior": "The surface is optimized for completion near code, not multi-step planning."
+    },
+    "first_repair_moves": [
+      "Shorten the ask.",
+      "Name the local function, file, or behavior.",
+      "Remove project-wide background.",
+      "State the exact returned code shape."
+    ],
+    "failure_modes": [
+      "over-broad edits",
+      "generic explanations instead of code",
+      "ignoring local constraints"
+    ],
+    "avoid": ["long explanations", "global architecture requests", "multi-step project plans"]
+  },
+  {
+    "profile_id": "ollama_local_chat",
+    "display_name": "Ollama Local Chat",
+    "provider_family": "openai_compatible_local",
+    "mode": "chat",
+    "dialect_notes": "Local models often benefit from simpler wording, explicit JSON requirements, and fewer nested instructions.",
+    "instruction_style": "Use plain sections, repeat the required output shape, and avoid subtle implications.",
+    "context_front_loading": "High. Place the core task and output schema first.",
+    "tone": "Simple, literal, and structured.",
+    "structural_cues": ["Task", "Rules", "Output JSON"],
+    "expectations": {
+      "context_packaging": "Keep the prompt short enough for the served model and avoid deeply nested requirements.",
+      "truth_handling": "Local models need explicit grounding or abstention rules when facts matter.",
+      "format_handling": "Repeat strict JSON requirements and keep schemas simple.",
+      "tool_or_surface_behavior": "Behavior depends on the local model, serving template, and context window."
+    },
+    "first_repair_moves": [
+      "Simplify the prompt.",
+      "Repeat the required JSON keys.",
+      "Remove implicit constraints.",
+      "Check whether the model and server support the expected chat format."
+    ],
+    "failure_modes": [
+      "malformed JSON",
+      "missing constraints from long prompts",
+      "overconfident local synthesis"
+    ],
+    "avoid": ["deep nesting", "implicit constraints", "excessive verbosity"]
+  },
+  {
+    "profile_id": "lmstudio_local_chat",
+    "display_name": "LM Studio Local Chat",
+    "provider_family": "openai_compatible_local",
+    "mode": "chat",
+    "dialect_notes": "LM Studio OpenAI-compatible servers work best with clear chat messages and explicit formatting constraints.",
+    "instruction_style": "Use concise chat instructions with the schema called out directly.",
+    "context_front_loading": "Medium. Put the goal first, then constraints and format.",
+    "tone": "Clear, controlled, and literal.",
+    "structural_cues": ["Goal", "Constraints", "Schema"],
+    "expectations": {
+      "context_packaging": "Model behavior depends on the loaded local model and its chat template.",
+      "truth_handling": "Require supplied-context-only answers or explicit uncertainty when grounding matters.",
+      "format_handling": "Small schemas and examples are more reliable than elaborate contracts.",
+      "tool_or_surface_behavior": "LM Studio provides the server surface; the selected model still determines capability."
+    },
+    "first_repair_moves": [
+      "Check the active model id.",
+      "Simplify schema and constraints.",
+      "Add one clear example.",
+      "Reduce prompt length if the model drops later instructions."
+    ],
+    "failure_modes": [
+      "template mismatch",
+      "JSON drift",
+      "model-specific instruction weakness"
+    ],
+    "avoid": ["ambiguous schemas", "unbounded creativity", "vendor-specific assumptions"]
+  }
+]

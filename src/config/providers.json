@@ -1,0 +1,18 @@
+[
+  {
+    "provider_id": "anthropic",
+    "display_name": "Anthropic",
+    "family": "anthropic",
+    "requires_api_key": true,
+    "default_model": "claude-3-5-sonnet-latest",
+    "base_url": "https://api.anthropic.com/v1/messages"
+  },
+  {
+    "provider_id": "openai_compatible_local",
+    "display_name": "OpenAI-Compatible Local",
+    "family": "openai_compatible_local",
+    "requires_api_key": false,
+    "default_model": "",
+    "base_url": "http://localhost:11434/v1/chat/completions"
+  }
+]

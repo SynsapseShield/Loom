@@ -1,0 +1,158 @@
+[
+  {
+    "pattern_id": "auto",
+    "category": "Auto",
+    "display_name": "Auto Detect",
+    "purpose": "Let Loom infer the dominant prompt pattern from the user's intent.",
+    "rewrite_rules": [
+      "Identify the objective the prompt currently rewards.",
+      "If the prompt asks for proof-shaped output but needs truth-seeking, shift to evaluation or grounding.",
+      "Explain the inferred pattern in learning notes."
+    ],
+    "failure_modes": ["misreading the user's desired interaction type"]
+  },
+  {
+    "pattern_id": "socratic",
+    "category": "Discovery",
+    "display_name": "Socratic",
+    "purpose": "Help the user think by asking sequenced questions instead of producing a final answer immediately.",
+    "rewrite_rules": ["Ask one question at a time when appropriate.", "Probe assumptions before conclusions.", "Avoid solving too early."],
+    "failure_modes": ["answering instead of guiding", "asking too many questions at once"]
+  },
+  {
+    "pattern_id": "interview",
+    "category": "Discovery",
+    "display_name": "Interview",
+    "purpose": "Elicit missing information from the user in a structured way.",
+    "rewrite_rules": ["Group questions by topic.", "Ask only for information needed for the task.", "Stop when enough detail is available."],
+    "failure_modes": ["collecting irrelevant detail", "turning into a generic questionnaire"]
+  },
+  {
+    "pattern_id": "requirements_gathering",
+    "category": "Discovery",
+    "display_name": "Requirements Gathering",
+    "purpose": "Convert a vague goal into scope, constraints, decisions, and acceptance criteria.",
+    "rewrite_rules": ["Separate known requirements from open questions.", "Define done conditions.", "Surface tradeoffs."],
+    "failure_modes": ["premature implementation", "unstated acceptance criteria"]
+  },
+  {
+    "pattern_id": "outcome_first",
+    "category": "Creation",
+    "display_name": "Outcome First",
+    "purpose": "Start from the desired result and work backward into the deliverable.",
+    "rewrite_rules": ["State the final artifact first.", "Add constraints and audience after the outcome.", "Preserve the requested format."],
+    "failure_modes": ["polished output that misses constraints", "invented goals"]
+  },
+  {
+    "pattern_id": "role_assignment",
+    "category": "Creation",
+    "display_name": "Role Assignment",
+    "purpose": "Give the model a useful operating perspective without turning the prompt into performance.",
+    "rewrite_rules": ["Use role only when it changes standards or method.", "Pair role with task and constraints.", "Avoid theatrical personas."],
+    "failure_modes": ["style over substance", "authority-shaped output without evidence"]
+  },
+  {
+    "pattern_id": "brainstorming",
+    "category": "Creation",
+    "display_name": "Brainstorming",
+    "purpose": "Generate multiple options while preserving the user's boundaries.",
+    "rewrite_rules": ["Define quantity and diversity.", "Separate ideas from evaluation.", "Keep constraints visible."],
+    "failure_modes": ["unbounded ideation", "ignoring feasibility"]
+  },
+  {
+    "pattern_id": "critique",
+    "category": "Analysis",
+    "display_name": "Critique",
+    "purpose": "Evaluate strengths, weaknesses, risks, and improvements.",
+    "rewrite_rules": ["Name evaluation criteria.", "Separate observations from recommendations.", "Avoid rewriting unless asked."],
+    "failure_modes": ["generic feedback", "unrequested rewriting"]
+  },
+  {
+    "pattern_id": "contradiction_finding",
+    "category": "Analysis",
+    "display_name": "Contradiction Finding",
+    "purpose": "Find inconsistencies, unsupported assumptions, and internal conflicts.",
+    "rewrite_rules": ["Ask the model to compare claims explicitly.", "Require evidence for each contradiction.", "Allow 'none found'."],
+    "failure_modes": ["forcing contradictions", "over-reading ambiguity"]
+  },
+  {
+    "pattern_id": "red_teaming",
+    "category": "Analysis",
+    "display_name": "Red Teaming",
+    "purpose": "Stress-test an idea, plan, or artifact from an adversarial but constructive angle.",
+    "rewrite_rules": ["Define the attack surface.", "Separate severity from likelihood.", "End with mitigations."],
+    "failure_modes": ["performative negativity", "unsafe or out-of-scope adversarial detail"]
+  },
+  {
+    "pattern_id": "grounding",
+    "category": "Reliability",
+    "display_name": "Grounding",
+    "purpose": "Bind the answer to supplied context, evidence, or explicitly allowed sources.",
+    "rewrite_rules": ["Require known, inferred, and unknown distinctions.", "Define allowed evidence.", "Require abstention when evidence is insufficient."],
+    "failure_modes": ["confident ungrounded synthesis", "authority-shaped completion"]
+  },
+  {
+    "pattern_id": "source_verification",
+    "category": "Reliability",
+    "display_name": "Source Verification",
+    "purpose": "Check whether claims are supported by credible sources.",
+    "rewrite_rules": ["Ask whether evidence exists before asking for proof.", "Require source quality notes.", "Permit unsupported findings."],
+    "failure_modes": ["fake citations", "proof-shaped completion", "source laundering"]
+  },
+  {
+    "pattern_id": "confidence_scoring",
+    "category": "Reliability",
+    "display_name": "Confidence Scoring",
+    "purpose": "Make uncertainty visible and calibrated.",
+    "rewrite_rules": ["Define confidence levels.", "Require reasons for confidence.", "Separate missing evidence from weak evidence."],
+    "failure_modes": ["arbitrary percentages", "false precision"]
+  },
+  {
+    "pattern_id": "planning",
+    "category": "Workflow",
+    "display_name": "Planning",
+    "purpose": "Turn a goal into ordered steps, dependencies, risks, and checks.",
+    "rewrite_rules": ["Ask for sequence and rationale.", "Include verification steps.", "Keep the plan scoped to the user's goal."],
+    "failure_modes": ["over-planning", "missing decision points"]
+  },
+  {
+    "pattern_id": "delegation",
+    "category": "Workflow",
+    "display_name": "Delegation",
+    "purpose": "Assign work across agents, people, or tools with clear responsibilities.",
+    "rewrite_rules": ["Define owner, input, output, and handoff.", "Avoid duplicate responsibilities.", "Add completion criteria."],
+    "failure_modes": ["ambiguous ownership", "lost context between steps"]
+  },
+  {
+    "pattern_id": "reflection",
+    "category": "Workflow",
+    "display_name": "Reflection",
+    "purpose": "Review what happened, extract lessons, and identify next actions.",
+    "rewrite_rules": ["Separate facts, interpretation, and next steps.", "Name uncertainty.", "Avoid self-congratulation."],
+    "failure_modes": ["vague retrospectives", "unsupported causal claims"]
+  },
+  {
+    "pattern_id": "translation",
+    "category": "Transformation",
+    "display_name": "Translation",
+    "purpose": "Convert meaning from one language, domain, system, or dialect to another.",
+    "rewrite_rules": ["Preserve meaning exactly.", "State target audience or system.", "Flag untranslatable terms."],
+    "failure_modes": ["meaning drift", "over-localization"]
+  },
+  {
+    "pattern_id": "style_transfer",
+    "category": "Transformation",
+    "display_name": "Style Transfer",
+    "purpose": "Change voice or style while preserving content.",
+    "rewrite_rules": ["Separate style constraints from meaning.", "Preserve facts and claims.", "Name what should not change."],
+    "failure_modes": ["content changes hidden as style", "tone overpowering substance"]
+  },
+  {
+    "pattern_id": "rewriting",
+    "category": "Transformation",
+    "display_name": "Rewriting",
+    "purpose": "Revise a text for clarity, structure, audience, or format.",
+    "rewrite_rules": ["Preserve intent and constraints.", "State the target reader.", "Avoid adding claims."],
+    "failure_modes": ["scope expansion", "invented details"]
+  }
+]

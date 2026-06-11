@@ -1,0 +1,56 @@
+{
+  "name": "loom",
+  "productName": "Loom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prompt Pattern Analysis Workbench",
+  "author": "Loom",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "desktop": "npm run build && electron .",
+    "dist:mac": "npm run build && node scripts/build-mac.cjs",
+    "dist:mac:dir": "npm run build && node scripts/build-mac.cjs --dir"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.0",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "postcss": "^8.4.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^6.0.3",
+    "vite": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.loom.workbench",
+    "productName": "Loom",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "${productName} ${version}"
+    }
+  }
+}
